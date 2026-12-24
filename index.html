@@ -1,0 +1,504 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas, Honey ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Dancing+Script:wght@500;600;700&family=Montserrat:wght@300;400;500&display=swap');
+
+:root {
+  --cream: #fff8ed;
+  --red: #8e2637;
+  --green: #244b3b;
+  --gold: #d6b36a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: #44352f;
+  font-family: 'Montserrat', sans-serif;
+  overflow-x: hidden;
+}
+
+#snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.snowflake {
+  position: absolute;
+  top: -15px;
+  color: white;
+  text-shadow: 0 0 5px #aaa;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+.hero {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at center, #315b45 0%, #173729 100%);
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 35px 22px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '✦  ✧  ✦  ✧  ✦  ✧';
+  position: absolute;
+  top: 12%;
+  color: var(--gold);
+  letter-spacing: 15px;
+  opacity: .7;
+}
+
+.hero-content {
+  max-width: 500px;
+  animation: appear 2s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.small {
+  font-size: 10px;
+  letter-spacing: 5px;
+  color: var(--gold);
+}
+
+.hero h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(55px, 14vw, 85px);
+  font-weight: 600;
+  line-height: 1;
+  margin: 25px 0;
+}
+
+.hero p {
+  font-size: 12px;
+  letter-spacing: 2px;
+  line-height: 2;
+  color: #e6dccc;
+}
+
+.tree {
+  font-size: 100px;
+  margin: 20px;
+  animation: glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from { filter: drop-shadow(0 0 5px #d6b36a); }
+  to { filter: drop-shadow(0 0 25px #e6c77c); }
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.main-btn {
+  margin-top: 25px;
+  background: var(--gold);
+  color: #283e30;
+  padding: 15px 27px;
+  border-radius: 30px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  transition: .3s;
+}
+
+.main-btn:active { transform: scale(.95); }
+
+section {
+  padding: 80px 23px;
+  text-align: center;
+}
+
+.section-label {
+  color: var(--red);
+  letter-spacing: 4px;
+  font-size: 9px;
+}
+
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-weight: 500;
+  color: var(--green);
+}
+
+.intro {
+  max-width: 450px;
+  margin: auto;
+  font-size: 13px;
+  line-height: 2.2;
+  color: #786b60;
+}
+
+.envelope-area {
+  margin: 45px auto 15px;
+  width: 230px;
+  height: 155px;
+  position: relative;
+  cursor: pointer;
+  perspective: 700px;
+}
+
+.envelope {
+  position: absolute;
+  inset: 0;
+  background: #9d3948;
+  border-radius: 5px;
+  box-shadow: 0 12px 30px #63362d30;
+}
+
+.envelope::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #b74d5a;
+  clip-path: polygon(0 0, 50% 55%, 100% 0);
+  transform-origin: top;
+  transition: transform .8s;
+  z-index: 3;
+}
+
+.envelope::after {
+  content: '♡';
+  color: var(--gold);
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 35px;
+  z-index: 4;
+}
+
+.envelope.open::before {
+  transform: rotateX(180deg);
+}
+
+.letter {
+  background: #fffaf0;
+  color: #554239;
+  position: absolute;
+  width: 88%;
+  left: 6%;
+  bottom: 5px;
+  height: 120px;
+  padding: 13px;
+  transition: transform 1s, height 1s;
+  font-family: 'Dancing Script', cursive;
+  font-size: 18px;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.envelope.open .letter {
+  height: 190px;
+  transform: translateY(-100px);
+}
+
+.letter-message {
+  opacity: 0;
+  transition: opacity 1s;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.envelope.open .letter-message { opacity: 1; }
+
+.hint {
+  font-size: 10px;
+  color: #9c887a;
+  letter-spacing: 2px;
+}
+
+.message-section {
+  background: #f0e8dc;
+}
+
+.message-card {
+  max-width: 440px;
+  margin: 30px auto;
+  background: #fffaf2;
+  padding: 35px 25px;
+  box-shadow: 0 10px 30px #0000000a;
+  border: 1px solid #e8d9c6;
+}
+
+.message-card p {
+  font-size: 13px;
+  line-height: 2.2;
+  color: #6c5a50;
+}
+
+.signature {
+  font-family: 'Dancing Script', cursive;
+  font-size: 27px;
+  color: var(--red);
+}
+
+.coupon {
+  max-width: 350px;
+  margin: 25px auto;
+  padding: 23px;
+  background: #fffaf0;
+  border: 1px dashed var(--red);
+  border-radius: 5px;
+}
+
+.coupon h3 {
+  color: var(--red);
+  font-family: 'Playfair Display', serif;
+}
+
+.coupon p {
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.secret {
+  background: #244b3b;
+  color: var(--cream);
+}
+
+.secret h2 { color: var(--cream); }
+
+.secret p {
+  font-size: 13px;
+  line-height: 2;
+  color: #e5d9ca;
+}
+
+#secretText {
+  display: none;
+  max-width: 440px;
+  margin: 25px auto;
+  padding: 28px;
+  background: #fff8ed;
+  color: #59433a;
+  border-radius: 5px;
+  font-family: 'Playfair Display', serif;
+  line-height: 2;
+  animation: appear 1s ease;
+}
+
+footer {
+  background: #173729;
+  color: #e8d8b6;
+  padding: 35px 15px;
+  text-align: center;
+  font-family: 'Dancing Script', cursive;
+  font-size: 22px;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  pointer-events: none;
+  z-index: 20;
+  animation: heartFloat 5s linear forwards;
+}
+
+@keyframes heartFloat {
+  to {
+    transform: translateY(-110vh) rotate(30deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="snow"></div>
+
+<header class="hero">
+  <div class="hero-content">
+    <div class="small">DECEMBER 25 · A LITTLE SURPRISE</div>
+    <div class="tree">🎄</div>
+    <h1>Merry Christmas,<br>Honey ♡</h1>
+    <p>TO MY FAVORITE PERSON IN THE WORLD</p>
+    <p>There's something I made just for you.</p>
+    <button class="main-btn" onclick="document.getElementById('welcome').scrollIntoView({behavior:'smooth'})">
+      OPEN YOUR PRESENT ↓
+    </button>
+  </div>
+</header>
+
+<section id="welcome">
+  <div class="section-label">A LITTLE SOMETHING FOR YOU</div>
+  <h2>Before you open this...</h2>
+  <p class="intro">
+    I wish I could be beside you right now, holding your hand
+    and celebrating Christmas together. Since distance keeps us
+    apart for now, I made you something you can keep.
+  </p>
+
+  <div class="envelope-area" onclick="openLetter()">
+    <div class="envelope" id="envelope">
+      <div class="letter">
+        <div>For my honey ♡</div>
+        <div class="letter-message">
+          You are one of my favorite reasons to smile.
+          I'm so lucky to have you.
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hint">TAP THE ENVELOPE TO OPEN ♡</div>
+</section>
+
+<section class="message-section">
+  <div class="section-label">FROM MY HEART</div>
+  <h2>A letter for you</h2>
+
+  <div class="message-card">
+    <p>
+      Merry Christmas, my honey. ♡
+      <br><br>
+      Even though we're miles apart, I hope you feel how much
+      love I'm sending your way. I wish I could see your smile
+      today, hug you tightly, and remind you how special you are
+      to me.
+      <br><br>
+      Thank you for being part of my life. I know we're not
+      perfect, and we still have so much to learn, but I want
+      us to keep growing together.
+      <br><br>
+      I hope that someday, Christmas won't be celebrated
+      through screens anymore. I want to spend it beside you,
+      making memories that we can look back on together.
+      <br><br>
+      Until that day comes, please remember that you have
+      someone here who loves you and is always rooting for you.
+    </p>
+    <div class="signature">Forever your honey ♡</div>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">A FEW PROMISES</div>
+  <h2>Your little gifts</h2>
+
+  <div class="coupon">
+    <h3>♡ Unlimited Hugs</h3>
+    <p>Redeemable whenever we're finally together.</p>
+  </div>
+
+  <div class="coupon">
+    <h3>♡ One Long Kiss</h3>
+    <p>No expiration date. Save it for our first meeting.</p>
+  </div>
+
+  <div class="coupon">
+    <h3>♡ A Lifetime of Effort</h3>
+    <p>My promise to keep choosing us and growing with you.</p>
+  </div>
+</section>
+
+<section class="secret">
+  <div class="section-label" style="color:#d6b36a">
+    JUST BETWEEN US
+  </div>
+  <h2>One last secret...</h2>
+  <p>
+    There's something I want you to discover.
+    Tap below, honey.
+  </p>
+
+  <button class="main-btn" onclick="revealSecret()">
+    UNLOCK MY SECRET ♡
+  </button>
+
+  <div id="secretText">
+    If I could ask for one Christmas wish,
+    it wouldn't be something wrapped in a box.
+    <br><br>
+    It would be the chance to finally hold you,
+    look into your eyes, and tell you in person
+    how much you mean to me.
+    <br><br>
+    You're my favorite hello, my sweetest thought,
+    and someone I hope to keep loving for a very long time.
+    <br><br>
+    I love you, honey. ♡
+  </div>
+</section>
+
+<footer>
+  Made with love, just for you. ♡
+  <br>
+  Merry Christmas, Shantel.
+  <div style="font-family:Montserrat;font-size:9px;letter-spacing:3px;margin-top:15px">
+    ALWAYS YOURS
+  </div>
+</footer>
+
+<script>
+function openLetter() {
+  document.getElementById('envelope').classList.toggle('open');
+  makeHearts();
+}
+
+function revealSecret() {
+  const secret = document.getElementById('secretText');
+  secret.style.display = 'block';
+  makeHearts();
+  secret.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function makeHearts() {
+  for (let i = 0; i < 18; i++) {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = ['♡','♥','✨'][Math.floor(Math.random()*3)];
+    heart.style.left = Math.random()*100 + 'vw';
+    heart.style.fontSize = (15 + Math.random()*20) + 'px';
+    heart.style.animationDuration = (3 + Math.random()*3) + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }
+}
+
+function createSnow() {
+  const snow = document.getElementById('snow');
+  for(let i=0; i<45; i++) {
+    const flake = document.createElement('div');
+    flake.className = 'snowflake';
+    flake.innerHTML = '❄';
+    flake.style.left = Math.random()*100 + '%';
+    flake.style.fontSize = (8 + Math.random()*12) + 'px';
+    flake.style.opacity = Math.random();
+    flake.style.animationDuration = (5 + Math.random()*10) + 's';
+    flake.style.animationDelay = (-Math.random()*10) + 's';
+    snow.appendChild(flake);
+  }
+}
+
+createSnow();
+</script>
+
+</body>
+</html>
